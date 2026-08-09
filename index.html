@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You 🌙</title>
+
+<style>
+body{
+    margin:8;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(180deg, #050814, #0b1a3a, #1b2a6b);
+    color:white;
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+}
+
+/* FRAME GLOW */
+body::before{
+    content:"";
+    position:fixed;
+    top:20px;
+    left:20px;
+    right:20px;
+    bottom:20px;
+    border:2px solid rgba(255,255,255,0.35);
+    border-radius:20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.15);
+    pointer-events:none;
+}
+
+/* STAR */
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 2s infinite alternate;
+    opacity:0.7;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2; transform:scale(1);}
+    to{opacity:1; transform:scale(1.4);}
+}
+
+/* CONTAINER */
+.container{
+    text-align:center;
+    width:90%;
+    max-width:500px;
+
+    padding:25px;
+    border-radius:15px;
+
+    border:1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+
+    /* fade in */
+    animation: fadeIn 2s ease forwards;
+    opacity:0;
+    transform:translateY(10px);
+}
+
+@keyframes fadeIn{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    font-size:30px;
+    margin-bottom:0px;
+}
+
+p{
+    font-size:14px;
+    opacity:0.85;
+    margin-bottom:20px;
+}
+
+/* BUTTON */
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+
+    background:white;
+    color:#1b2a6b;
+    font-weight:bold;
+
+    transition:0.3s;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+button:hover{
+    transform:scale(1.07);
+    box-shadow: 0 0 18px rgba(255,255,255,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<60;i++){
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random()*100 + "vh";
+    star.style.left = Math.random()*100 + "vw";
+    star.style.animationDuration = (1+Math.random()*3) + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+<div class="container">
+
+<h1> alooo hasiankuuu >~< </h1>
+<p> aku selama ini belajar coding, buat bikin ini. kalau ayang sampai di sini, berarti ada sesuatu!</p>
+
+<button onclick="next()">Klik di sini ya ayang ➜</button>
+
+</div>
+
+<script>
+function next(){
+    document.body.style.opacity = "0";
+    setTimeout(()=>{
+        window.location.href = "https://aishurizu14.github.io/softnight/";
+    }, 500);
+}
+</script>
+
+</body>
+</html>
